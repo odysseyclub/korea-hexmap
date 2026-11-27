@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한반도 칸지도 · 내우주기 실험</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>한반도 칸지도</h1><p>공개 데이터 6종을 10km 육각 칸 1,256개에 겹쳐 본 지도. 내우주기 실험</p></div>
+  <nav id="tabs"><button data-v="map" class="on">지도</button><button data-v="exp">탐색기</button></nav>
+</header>
+<main id="map-view">
+  <aside>
+    <h2>렌즈</h2>
+    <div id="lenses"></div>
+    <div id="legend"></div>
+    <h2>바로가기</h2>
+    <button class="plain" id="go-daejeon">대전·충청 확대</button>
+    <button class="plain" id="go-all">전국 보기</button>
+    <p class="note">칸 하나는 중심 간격 10km. 인구는 시군구 값을 면적 비례로 나눠 얹은 추정치입니다. 출처는 <a href="SOURCES.md">SOURCES.md</a>.</p>
+    <p class="note">데이터: 통계청 행정구역경계(2018), 행정안전부 주민등록 인구(2026.7), 고도 타일(AWS Open Data, Mapzen/SRTM 등), 대학·역·발전소 © OpenStreetMap contributors (ODbL).</p>
+  </aside>
+  <section id="stage"><svg id="svg"></svg><div id="tip"></div></section>
+  <aside id="panel"><p class="hint">칸에 마우스를 올리거나 눌러 보세요.</p></aside>
+</main>
+<main id="exp-view" hidden>
+  <div class="ctl">
+    <label>가로 <select id="xs"></select></label>
+    <label>세로 <select id="ys"></select></label>
+    <label><input type="checkbox" id="logx"> 가로 로그</label>
+    <label><input type="checkbox" id="logy"> 세로 로그</label>
+    <span id="corr"></span>
+  </div>
+  <div class="exp"><div id="tbl"></div><svg id="sc"></svg></div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
